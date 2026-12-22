@@ -30,12 +30,21 @@ export class UserSettings {
             { label: "DInput",                   value: 6 },
             { label: "PS Classic",               value: 7 },
             { label: "Switch",                   value: 8 },
+            { label: "Switch 2 Pro",             value: 17 },
             { label: "Wii U",                    value: 9 },
             { label: "PS4",                      value: 15 },
             { label: "STEAM (DualSense)",        value: 16 },
             { label: "WebApp",                   value: 100 },
         ]
     });
+
+    /* Remap-only targets: Switch 2 Pro buttons with no profile slot of their own (firmware Gamepad::BUTTON_C/GL/GR).
+       Only the Switch 2 Pro output mode uses them. */
+    static EXTRA_BUTTON_TARGETS = Object.freeze([
+        { key: "targetC",  def: 0x1000, label: "C (Switch 2)"  },
+        { key: "targetGL", def: 0x2000, label: "GL (Switch 2)" },
+        { key: "targetGR", def: 0x4000, label: "GR (Switch 2)" },
+    ]);
 
     static DEVICE_MODE_OPTIONS_MULTI_GP = Object.freeze({
         key: "deviceMode",
