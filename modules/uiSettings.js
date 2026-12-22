@@ -215,7 +215,7 @@ function uiGenerateButtonSettings(userSettings) {
         }
     });
 
-    const buttonFields = userSettings.getButtonFields();
+    const buttonFields = [...userSettings.getButtonFields(), ...UserSettings.EXTRA_BUTTON_TARGETS];
     const buttonContainerPrefix = "digitalButtonInput";
     containerSuffix = "left";
 
